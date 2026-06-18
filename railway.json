@@ -1,0 +1,10 @@
+{
+  "build": {
+    "builder": "NIXPACKS"
+  },
+  "deploy": {
+    "startCommand": "gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT signaling_server:app",
+    "healthcheckPath": "/health",
+    "restartPolicyType": "on_failure"
+  }
+}
