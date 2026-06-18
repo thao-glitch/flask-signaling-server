@@ -16,5 +16,5 @@ COPY . .
 # Expose port
 EXPOSE 5000
 
-# Run Flask-SocketIO
-CMD ["gunicorn", "--worker-class", "gthread", "--workers", "1", "--threads", "10", "--bind", "0.0.0.0:5000", "--timeout", "120", "signaling_server:app"]
+# Run Flask-SocketIO (shell form so $PORT expands)
+CMD gunicorn --worker-class gthread --workers 1 --threads 10 --bind 0.0.0.0:${PORT:-5000} --timeout 120 signaling_server:app
