@@ -3,7 +3,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT signaling_server:app",
+    "startCommand": "gunicorn --worker-class gthread --workers 1 --threads 10 --bind 0.0.0.0:$PORT signaling_server:app",
     "healthcheckPath": "/health",
     "restartPolicyType": "on_failure"
   }
